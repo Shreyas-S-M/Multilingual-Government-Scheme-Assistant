@@ -43,16 +43,45 @@ function getSectionHeadingBadge(heading: string): {
   variant: "eligible" | "unknown" | "failed" | "alternative" | "default";
 } {
   const lower = heading.toLowerCase();
-  if (lower.includes("not currently qualify") || lower.includes("ineligible")) {
+  if (
+    lower.includes("not currently qualify") ||
+    lower.includes("ineligible") ||
+    heading.includes("ಅರ್ಹತೆ ಹೊಂದಿರದ") ||
+    heading.includes("అర్హత లేని") ||
+    heading.includes("தகுதி பெறாத") ||
+    heading.includes("അർഹതയില്ലാത്ത")
+  ) {
     return { icon: <XCircle size={15} strokeWidth={2} />, variant: "failed" };
   }
-  if (lower.includes("appear eligible") || lower.includes("appears eligible")) {
+  if (
+    lower.includes("appear eligible") ||
+    lower.includes("appears eligible") ||
+    heading.includes("ಅರ್ಹತೆ ಹೊಂದಿರುವ") ||
+    heading.includes("అర్హత కలిగిన") ||
+    heading.includes("தகுதி பெற்றுள்ள") ||
+    heading.includes("അർഹതയുള്ള")
+  ) {
     return { icon: <CheckCircle2 size={15} strokeWidth={2} />, variant: "eligible" };
   }
-  if (lower.includes("alternative") || lower.includes("near-miss")) {
+  if (
+    lower.includes("alternative") ||
+    lower.includes("near-miss") ||
+    heading.includes("ಪರ್ಯಾಯ") ||
+    heading.includes("ప్రత్యామ్నాయ") ||
+    heading.includes("மாற்றுத்") ||
+    heading.includes("ഇതര")
+  ) {
     return { icon: <Lightbulb size={15} strokeWidth={2} />, variant: "alternative" };
   }
-  if (lower.includes("verification") || lower.includes("more information") || lower.includes("information needed")) {
+  if (
+    lower.includes("verification") ||
+    lower.includes("more information") ||
+    lower.includes("information needed") ||
+    heading.includes("ಪರಿಶೀಲನೆ") ||
+    heading.includes("పరిశీలన") ||
+    heading.includes("சரிபார்ப்பு") ||
+    heading.includes("പരിശോധന")
+  ) {
     return { icon: <Info size={15} strokeWidth={2} />, variant: "unknown" };
   }
   return { icon: null, variant: "default" };
