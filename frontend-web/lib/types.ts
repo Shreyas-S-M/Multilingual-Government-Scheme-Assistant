@@ -79,3 +79,13 @@ export interface ChatMessage {
   text: string;
   response?: ChatResponse;
 }
+
+export interface ChatSessionSummary {
+  id: string;
+  title: string;
+  language: Language;
+  backend_conversation_id: string | null;
+  profile_snapshot: Profile;
+  created_at: string;
+  updated_at: string;
+}

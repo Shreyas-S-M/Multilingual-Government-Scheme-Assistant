@@ -8,6 +8,15 @@ import { useRouter } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { fetchUserPreferredLanguage, persistUserPreferredLanguage } from "@/lib/supabase/profile";
 import {
+  appendChatTurn,
+  buildChatTitle,
+  createChatSession,
+  deleteChatSession,
+  listUserChatSessions,
+  loadChatMessages,
+  renameChatSession,
+} from "@/lib/supabase/chatHistory";
+import {
   ArrowDown,
   ArrowRight,
   Check,
@@ -19,9 +28,12 @@ import {
   FileText,
   GraduationCap,
   HeartHandshake,
+  History,
   Landmark,
   Languages,
   LoaderCircle,
+  MessageSquare,
+  Pencil,
   Plus,
   Printer,
   RotateCcw,
@@ -29,11 +41,12 @@ import {
   ShieldCheck,
   Sparkles,
   Sprout,
+  Trash2,
   UserRound,
   Users,
   X,
 } from "lucide-react";
-import type { ChatMessage, ChatResponse, Language, Profile, SchemeResult } from "@/lib/types";
+import type { ChatMessage, ChatResponse, ChatSessionSummary, Language, Profile, SchemeResult } from "@/lib/types";
 import { AuthNav } from "@/components/AuthNav";
 import { FormattedReply } from "@/components/FormattedReply";
 import { SaveSchemeButton } from "@/components/SaveSchemeButton";
@@ -814,8 +827,14 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [apiState, setApiState] = useState<"checking" | "connected" | "offline">("checking");
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
-  const [desktopLedgerOpen, setDesktopLedgerOpen] = useState(true);
+  const [desktopLedgerOpen, setDesktopLedgerOpen] = useState(false);
   const [authUserId, setAuthUserId] = useState<string | null>(null);
+  const [chatSessions, setChatSessions] = useState<ChatSessionSummary[]>([]);
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
+  const [editingTitle, setEditingTitle] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const t = COPY[lang];
@@ -829,10 +848,14 @@ export default function Home() {
           return;
         }
         setAuthUserId(user.id);
-        const savedLang = await fetchUserPreferredLanguage(supabase, user.id);
+        const [savedLang, sessions] = await Promise.all([
+          fetchUserPreferredLanguage(supabase, user.id),
+          listUserChatSessions(supabase, user.id),
+        ]);
         if (savedLang) {
           setLang(savedLang);
         }
+        setChatSessions(sessions);
       });
     }
   }, [router]);
@@ -1005,6 +1028,50 @@ export default function Home() {
       setConversationId(result.conversation_id);
       setProfile(updatedProfile);
       setMessages((old) => [...old, { id: crypto.randomUUID(), role: "assistant", text: result.reply, response: result }]);
+
+      if (authUserId && isSupabaseConfigured()) {
+        const supabase = createClient();
+        let targetSessionId = activeSessionId;
+        if (!targetSessionId) {
+          const created = await createChatSession(supabase, {
+            userId: authUserId,
+            title: buildChatTitle(value),
+            language: lang,
+            backendConversationId: result.conversation_id,
+            profileSnapshot: updatedProfile,
+          });
+          if (created) {
+            targetSessionId = created.id;
+            setActiveSessionId(created.id);
+            setChatSessions((prev) => [created, ...prev]);
+          }
+        }
+        if (targetSessionId) {
+          await appendChatTurn(supabase, {
+            sessionId: targetSessionId,
+            userId: authUserId,
+            userText: value,
+            assistantText: result.reply,
+            responsePayload: result,
+            profileSnapshot: updatedProfile,
+            backendConversationId: result.conversation_id,
+            language: lang,
+          });
+          setChatSessions((prev) => {
+            const nowIso = new Date().toISOString();
+            const existing = prev.find((s) => s.id === targetSessionId);
+            if (!existing) return prev;
+            const updated: ChatSessionSummary = {
+              ...existing,
+              language: lang,
+              backend_conversation_id: result.conversation_id,
+              profile_snapshot: updatedProfile,
+              updated_at: nowIso,
+            };
+            return [updated, ...prev.filter((s) => s.id !== targetSessionId)];
+          });
+        }
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : t.apiError;
       setMessages((old) => [...old, { id: crypto.randomUUID(), role: "assistant", text: `${t.apiError}\n\n${message}` }]);
@@ -1030,19 +1097,74 @@ export default function Home() {
   }
 
   function resetConversation() {
-    if (conversationId) {
-      fetch("/api/chat/reset", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ conversation_id: conversationId }),
-      }).catch(() => { });
-    }
     setMessages([]);
     setProfile({});
     setConversationId(null);
+    setActiveSessionId(null);
     setInput("");
     setMobileProfileOpen(false);
+    setHistoryOpen(false);
     inputRef.current?.focus();
+  }
+
+  async function selectChatSession(session: ChatSessionSummary) {
+    if (!authUserId) return;
+    setHistoryLoading(true);
+    try {
+      const supabase = createClient();
+      const loaded = await loadChatMessages(supabase, session.id, authUserId);
+      setMessages(loaded);
+      setProfile(session.profile_snapshot ?? {});
+      setConversationId(session.backend_conversation_id ?? null);
+      setActiveSessionId(session.id);
+      if (session.language) {
+        setLang(session.language);
+      }
+      setHistoryOpen(false);
+      setMobileProfileOpen(false);
+    } finally {
+      setHistoryLoading(false);
+    }
+  }
+
+  async function handleDeleteChatSession(sessionId: string, event: React.MouseEvent) {
+    event.stopPropagation();
+    if (!authUserId) return;
+    const supabase = createClient();
+    const ok = await deleteChatSession(supabase, sessionId, authUserId);
+    if (ok) {
+      setChatSessions((prev) => prev.filter((s) => s.id !== sessionId));
+      if (editingSessionId === sessionId) {
+        setEditingSessionId(null);
+      }
+      if (activeSessionId === sessionId) {
+        setMessages([]);
+        setProfile({});
+        setConversationId(null);
+        setActiveSessionId(null);
+      }
+    }
+  }
+
+  function startRenamingSession(session: ChatSessionSummary, event: React.MouseEvent) {
+    event.stopPropagation();
+    setEditingSessionId(session.id);
+    setEditingTitle(session.title);
+  }
+
+  async function saveRenamedSession(sessionId: string) {
+    if (!authUserId) {
+      setEditingSessionId(null);
+      return;
+    }
+    const supabase = createClient();
+    const saved = await renameChatSession(supabase, sessionId, authUserId, editingTitle);
+    if (saved) {
+      setChatSessions((prev) =>
+        prev.map((s) => (s.id === sessionId ? { ...s, title: saved } : s))
+      );
+    }
+    setEditingSessionId(null);
   }
 
   const PERSONA_CARDS = [
@@ -1307,6 +1429,28 @@ export default function Home() {
               മലയാളം
             </button>
           </div>
+
+          <button
+            type="button"
+            className={`ledger-toggle-btn ${historyOpen ? "active" : ""}`}
+            onClick={() => setHistoryOpen(!historyOpen)}
+            title="Previous chats"
+            aria-label="Previous chats"
+          >
+            <History size={15} />
+            <span>
+              {lang === "kn"
+                ? "ಹಿಂದಿನ ಚಾಟ್"
+                : lang === "te"
+                  ? "గత చాట్స్"
+                  : lang === "ta"
+                    ? "பழைய உரையாடல்கள்"
+                    : lang === "ml"
+                      ? "മുൻ ചാറ്റുകൾ"
+                      : "History"}
+            </span>
+            {chatSessions.length > 0 && <span className="ledger-badge">{chatSessions.length}</span>}
+          </button>
 
           <button
             className={`ledger-toggle-btn ${desktopLedgerOpen ? "active" : ""}`}
@@ -1779,6 +1923,166 @@ export default function Home() {
           <ArrowDown size={14} />
         </button>
         {mobileProfileOpen && <button className="mobile-backdrop" aria-label="Close profile panel" onClick={() => setMobileProfileOpen(false)} />}
+
+        {historyOpen && (
+          <>
+            <button className="history-backdrop" aria-label="Close chat history" onClick={() => setHistoryOpen(false)} />
+            <aside className="history-drawer" aria-label="Previous chats">
+              <div className="history-drawer-header">
+                <div className="history-drawer-title">
+                  <History size={16} />
+                  <h2>
+                    {lang === "kn"
+                      ? "ಹಿಂದಿನ ಸಂಭಾಷಣೆಗಳು"
+                      : lang === "te"
+                        ? "గత సంభాషణలు"
+                        : lang === "ta"
+                          ? "முந்தைய உரையாடல்கள்"
+                          : lang === "ml"
+                            ? "മുൻ സംഭാഷണങ്ങൾ"
+                            : "Previous Chats"}
+                  </h2>
+                </div>
+                <button type="button" className="history-close-btn" onClick={() => setHistoryOpen(false)} aria-label="Close">
+                  <X size={16} />
+                </button>
+              </div>
+
+              <button type="button" className="history-new-btn" onClick={resetConversation}>
+                <Plus size={15} />
+                <span>
+                  {lang === "kn"
+                    ? "ಹೊಸ ಸಂಭಾಷಣೆ"
+                    : lang === "te"
+                      ? "కొత్త చాట్"
+                      : lang === "ta"
+                        ? "புதிய உரையாடல்"
+                        : lang === "ml"
+                          ? "പുതിയ ചാറ്റ്"
+                          : "New Chat"}
+                </span>
+              </button>
+
+              <div className="history-list">
+                {historyLoading && (
+                  <div className="history-empty">
+                    <LoaderCircle size={18} className="spin" />
+                    <span>Loading conversation…</span>
+                  </div>
+                )}
+                {!historyLoading && chatSessions.length === 0 && (
+                  <div className="history-empty">
+                    <MessageSquare size={20} />
+                    <span>
+                      {lang === "kn"
+                        ? "ಇನ್ನೂ ಯಾವುದೇ ಉಳಿಸಿದ ಚಾಟ್ ಇಲ್ಲ."
+                        : lang === "te"
+                          ? "ఇంకా సేవ్ చేసిన చాట్స్ లేవు."
+                          : lang === "ta"
+                            ? "சேமிக்கப்பட்ட உரையாடல்கள் இல்லை."
+                            : lang === "ml"
+                              ? "സൂക്ഷിച്ച ചാറ്റുകൾ ഇതുവരെ ഇല്ല."
+                              : "Your previous chats will appear here automatically."}
+                    </span>
+                  </div>
+                )}
+                {chatSessions.map((session) => {
+                  const isEditing = editingSessionId === session.id;
+                  return (
+                    <div
+                      key={session.id}
+                      className={`history-item ${activeSessionId === session.id ? "active" : ""}`}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => {
+                        if (!isEditing) void selectChatSession(session);
+                      }}
+                      onKeyDown={(e) => {
+                        if (!isEditing && (e.key === "Enter" || e.key === " ")) {
+                          e.preventDefault();
+                          void selectChatSession(session);
+                        }
+                      }}
+                    >
+                      <MessageSquare size={14} className="history-item-icon" />
+                      {isEditing ? (
+                        <input
+                          type="text"
+                          className="history-rename-input"
+                          value={editingTitle}
+                          autoFocus
+                          maxLength={80}
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={(e) => setEditingTitle(e.target.value)}
+                          onKeyDown={(e) => {
+                            e.stopPropagation();
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              void saveRenamedSession(session.id);
+                            } else if (e.key === "Escape") {
+                              setEditingSessionId(null);
+                            }
+                          }}
+                          aria-label="Rename chat"
+                        />
+                      ) : (
+                        <div className="history-item-meta">
+                          <strong>{session.title}</strong>
+                          <small>{new Date(session.updated_at).toLocaleDateString()}</small>
+                        </div>
+                      )}
+                      <div className="history-item-actions" onClick={(e) => e.stopPropagation()}>
+                        {isEditing ? (
+                          <>
+                            <button
+                              type="button"
+                              className="history-action-btn save"
+                              onClick={() => void saveRenamedSession(session.id)}
+                              title="Save name"
+                              aria-label="Save name"
+                            >
+                              <Check size={13} />
+                            </button>
+                            <button
+                              type="button"
+                              className="history-action-btn"
+                              onClick={() => setEditingSessionId(null)}
+                              title="Cancel"
+                              aria-label="Cancel"
+                            >
+                              <X size={13} />
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              className="history-action-btn"
+                              onClick={(e) => startRenamingSession(session, e)}
+                              title="Rename chat"
+                              aria-label="Rename chat"
+                            >
+                              <Pencil size={12} />
+                            </button>
+                            <button
+                              type="button"
+                              className="history-action-btn delete"
+                              onClick={(e) => void handleDeleteChatSession(session.id, e)}
+                              title="Delete chat"
+                              aria-label="Delete chat"
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </aside>
+          </>
+        )}
       </div>
     </main>
   );
