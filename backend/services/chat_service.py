@@ -70,6 +70,12 @@ class ChatService:
                 "short_description": s.short_description,
                 "detailed_description": s.detailed_description,
                 "description_kannada": s.description_kannada,
+                "min_age": s.min_age,
+                "max_age": s.max_age,
+                "max_income": s.max_income,
+                "eligible_genders": s.eligible_genders or ["all"],
+                "eligible_categories": s.eligible_categories or ["all"],
+                "target_occupations": s.target_occupations or ["all"],
                 "benefits_summary": s.benefits_summary,
                 "benefits_amount": s.benefits_amount,
                 "required_documents": s.required_documents or [],
@@ -100,12 +106,46 @@ class ChatService:
         schemes_map = {s["scheme_id"]: s for s in schemes_pool}
 
         # 6. Hybrid Retrieval & Three-State Eligibility Evaluation
-        # Prevent query drift during multi-turn intake by enriching brief answers with profile context
-        retrieval_query = raw_msg
+        # Prevent query drift during multi-turn intake by combining prior session queries + full profile context
+        query_parts: List[str] = []
+        if request.conversation_id:
+            try:
+                prior_msgs = (
+                    self.db.query(MessageModel.message_text)
+                    .filter(
+                        MessageModel.conversation_id == session_id,
+                        MessageModel.sender == "user",
+                    )
+                    .order_by(MessageModel.id.asc())
+                    .limit(4)
+                    .all()
+                )
+                for (txt,) in prior_msgs:
+                    if txt and len(txt.strip().split()) >= 3:
+                        query_parts.append(txt.strip())
+            except Exception:
+                pass
+
+        if raw_msg:
+            query_parts.append(raw_msg)
+
         known_attrs = current_profile.get_known_attributes()
-        if known_attrs and len(raw_msg.split()) < 4:
-            key_context = " ".join(f"{k} {v}" for k, v in known_attrs.items() if k in ("occupation", "state", "residence_type"))
-            retrieval_query = f"{raw_msg} {key_context}".strip()
+        profile_hints: List[str] = []
+        for k in ("occupation", "state", "residence_type", "gender", "social_category", "education_level"):
+            if known_attrs.get(k):
+                profile_hints.append(str(known_attrs[k]))
+        if known_attrs.get("is_student") is True:
+            profile_hints.append("student scholarship education")
+        if known_attrs.get("has_bpl_card") is True:
+            profile_hints.append("bpl ration food welfare")
+        if known_attrs.get("is_disabled") is True:
+            profile_hints.append("disability divyang pension")
+        if isinstance(known_attrs.get("age"), (int, float)) and known_attrs["age"] >= 60:
+            profile_hints.append("senior citizen old age pension")
+        if profile_hints:
+            query_parts.append(" ".join(profile_hints))
+
+        retrieval_query = " ".join(query_parts).strip() or "government welfare schemes"
 
         retrieval_output = self.hybrid_retriever.retrieve_and_evaluate(
             query=retrieval_query,
@@ -118,8 +158,8 @@ class ChatService:
         unknown_schemes = retrieval_output["needs_more_info"]
         ineligible_schemes = retrieval_output["ineligible"]
 
-        # Combined recommended list: First confirmed PASS, then UNKNOWN
-        recommended = eligible_schemes + unknown_schemes
+        # Combined recommended list: First confirmed PASS, then top relevant UNKNOWN (capped at 8)
+        recommended = (eligible_schemes + unknown_schemes)[:8]
 
         # 7. Adaptive Follow-Up Question Selection
         follow_up_q = None

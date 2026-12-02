@@ -28,7 +28,7 @@ class SchemeRepository:
         self,
         active_only: bool = True,
         skip: int = 0,
-        limit: int = 100,
+        limit: Optional[int] = None,
     ) -> List[SchemeModel]:
         stmt = (
             select(SchemeModel)
@@ -36,7 +36,10 @@ class SchemeRepository:
         )
         if active_only:
             stmt = stmt.where(SchemeModel.is_active == True)
-        stmt = stmt.offset(skip).limit(limit)
+        if skip:
+            stmt = stmt.offset(skip)
+        if limit is not None:
+            stmt = stmt.limit(limit)
         return list(self.db.scalars(stmt).unique().all())
 
     def filter_schemes(
