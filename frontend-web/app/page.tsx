@@ -1402,11 +1402,6 @@ export default function Home() {
                     : "All 111 policies"}
           </Link>
 
-          <div className={`connection ${apiState}`}>
-            <span />
-            {apiState === "connected" ? t.connected : apiState === "checking" ? "Checking…" : t.offline}
-          </div>
-
           <div className="language-switch" aria-label={t.language}>
             <Languages size={15} />
             <button className={lang === "en" ? "active" : ""} onClick={() => handleLanguageChange("en")}>
