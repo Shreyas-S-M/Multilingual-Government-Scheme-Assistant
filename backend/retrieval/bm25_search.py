@@ -36,6 +36,8 @@ class BM25Retriever:
                 s.get("name", ""),
                 s.get("name_kannada", "") or "",
                 " ".join(s.get("aliases", [])),
+                s.get("level", "") or "",
+                s.get("state") or "Central India",
                 s.get("category", ""),
                 s.get("subcategory", "") or "",
                 s.get("department", ""),

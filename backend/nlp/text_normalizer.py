@@ -161,80 +161,75 @@ class TextNormalizer:
         if not text:
             return None
         t = text.lower()
-        if any(
-            x in t
-            for x in [
-                "female",
-                "woman",
-                "women",
-                "girl",
-                "mother",
-                "lady",
-                # Kannada
-                "ಮಹಿಳೆ",
-                "ಹೆಣ್ಣು",
-                "ಹುಡುಗಿ",
-                "ತಾಯಿ",
-                "ಸ್ತ್ರೀ",
-                # Telugu
-                "మహిళ",
-                "స్త్రీ",
-                "అమ్మాయి",
-                "తల్లి",
-                # Tamil
-                "பெண்",
-                "மகளிர்",
-                "தாய்",
-                "அம்மா",
-                # Malayalam
-                "സ്ത്രീ",
-                "വനിത",
-                "പെൺകുട്ടി",
-                "അമ്മ",
-            ]
+        if (
+            re.search(r"\b(?:female|woman|women|girl|mother|lady)\b", t)
+            or any(
+                x in t
+                for x in [
+                    # Kannada
+                    "ಮಹಿಳೆ",
+                    "ಹೆಣ್ಣು",
+                    "ಹುಡುಗಿ",
+                    "ತಾಯಿ",
+                    "ಸ್ತ್ರೀ",
+                    # Telugu
+                    "మహిళ",
+                    "స్త్రీ",
+                    "అమ్మాయి",
+                    "తల్లి",
+                    # Tamil
+                    "பெண்",
+                    "மகளிர்",
+                    "தாய்",
+                    "அம்மா",
+                    # Malayalam
+                    "സ്ത്രീ",
+                    "വനിത",
+                    "പെൺകുട്ടി",
+                    "അമ്മ",
+                ]
+            )
         ):
             return "female"
-        if any(
-            x in t
-            for x in [
-                "transgender",
-                "trans",
-                "third gender",
-                "ತೃತೀಯಲಿಂಗಿ",
-                "ಮಂಗಳಮುಖಿ",
-                "ట్రాన్స్‌జెండర్",
-                "திருநங்கை",
-                "ഭിന്നലിംഗം",
-            ]
+        if (
+            re.search(r"\b(?:transgender|third gender)\b", t)
+            or any(
+                x in t
+                for x in [
+                    "ತೃತೀಯಲಿಂಗಿ",
+                    "ಮಂಗಳಮುಖಿ",
+                    "ట్రాన్స్‌జెండర్",
+                    "திருநங்கை",
+                    "ഭിന്നലിംഗം",
+                ]
+            )
         ):
             return "transgender"
-        if any(
-            x in t
-            for x in [
-                "male",
-                "man",
-                "boy",
-                "father",
-                "gentleman",
-                # Kannada
-                "ಪುರುಷ",
-                "ಗಂಡು",
-                "ಹುಡುಗ",
-                "ತಂದೆ",
-                # Telugu
-                "పురుషుడు",
-                "మగ",
-                "అబ్బాయి",
-                "తండ్రి",
-                # Tamil
-                "ஆண்",
-                "தந்தை",
-                "அப்பா",
-                # Malayalam
-                "പുരുഷൻ",
-                "ആൺ",
-                "പിതാവ്",
-            ]
+        if (
+            re.search(r"\b(?:male|man|boy|father|gentleman)\b", t)
+            or any(
+                x in t
+                for x in [
+                    # Kannada
+                    "ಪುರುಷ",
+                    "ಗಂಡು",
+                    "ಹುಡುಗ",
+                    "ತಂದೆ",
+                    # Telugu
+                    "పురుషుడు",
+                    "మగ",
+                    "అబ్బాయి",
+                    "తండ్రి",
+                    # Tamil
+                    "ஆண்",
+                    "தந்தை",
+                    "அப்பா",
+                    # Malayalam
+                    "പുരുഷൻ",
+                    "ആൺ",
+                    "പിതാവ്",
+                ]
+            )
         ):
             return "male"
         return None

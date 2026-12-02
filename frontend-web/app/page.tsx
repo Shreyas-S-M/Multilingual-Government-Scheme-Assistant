@@ -656,12 +656,20 @@ function applyContextualIntakeReply(
 function buildProfileSummaryQuery(profile: Profile): string {
   const parts: string[] = [];
   if (profile.occupation) parts.push(String(profile.occupation));
+  if (profile.is_student) parts.push("student scholarship education");
   if (profile.state) parts.push(String(profile.state));
   if (profile.residence_type) parts.push(String(profile.residence_type));
-  if (profile.age !== null && profile.age !== undefined) parts.push(`age ${profile.age}`);
+  if (profile.age !== null && profile.age !== undefined) {
+    parts.push(`age ${profile.age}`);
+    if (profile.age >= 60) parts.push("senior citizen old age pension");
+  }
   if (profile.annual_income !== null && profile.annual_income !== undefined) parts.push(`income ${profile.annual_income}`);
   if (profile.gender) parts.push(String(profile.gender));
   if (profile.social_category) parts.push(String(profile.social_category));
+  if (profile.education_level && profile.education_level !== "other") parts.push(String(profile.education_level));
+  if (profile.has_bpl_card) parts.push("bpl ration card");
+  if (profile.is_disabled) parts.push("disability divyang pension");
+  if (profile.land_ownership_ha && profile.land_ownership_ha > 0) parts.push(`farmer agricultural land ${profile.land_ownership_ha} ha`);
   return parts.length > 0 ? `government welfare schemes for ${parts.join(" ")}` : "government welfare schemes";
 }
 
@@ -827,7 +835,7 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [apiState, setApiState] = useState<"checking" | "connected" | "offline">("checking");
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
-  const [desktopLedgerOpen, setDesktopLedgerOpen] = useState(false);
+  const [desktopLedgerOpen, setDesktopLedgerOpen] = useState(true);
   const [authUserId, setAuthUserId] = useState<string | null>(null);
   const [chatSessions, setChatSessions] = useState<ChatSessionSummary[]>([]);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);

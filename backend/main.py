@@ -35,32 +35,41 @@ async def lifespan(app: FastAPI):
                 logger.info(f"Seeding catalog from {seed_file}...")
                 repo.seed_from_file(str(seed_file))
 
-        # 3. Initialize or verify FAISS and BM25 index
+        # 3. Initialize or synchronize FAISS and BM25 indexes
         retriever = get_hybrid_retriever()
-        if not retriever.vector_store.is_ready():
-            logger.info("Building initial FAISS vector and BM25 indexes...")
-            all_schemes = repo.get_all(active_only=True)
-            scheme_dicts = [
-                {
-                    "scheme_id": s.scheme_id,
-                    "name": s.name,
-                    "name_kannada": s.name_kannada,
-                    "aliases": s.aliases or [],
-                    "category": s.category,
-                    "subcategory": s.subcategory,
-                    "department": s.department,
-                    "short_description": s.short_description,
-                    "description_kannada": s.description_kannada,
-                    "benefits_summary": s.benefits_summary,
-                    "benefits_amount": s.benefits_amount,
-                    "target_occupations": s.target_occupations or [],
-                    "eligible_categories": s.eligible_categories or [],
-                    "required_documents": s.required_documents or [],
-                }
-                for s in all_schemes
-            ]
+        all_schemes = repo.get_all(active_only=True)
+        scheme_dicts = [
+            {
+                "scheme_id": s.scheme_id,
+                "name": s.name,
+                "name_kannada": s.name_kannada,
+                "aliases": s.aliases or [],
+                "level": s.level,
+                "state": s.state,
+                "category": s.category,
+                "subcategory": s.subcategory,
+                "department": s.department,
+                "short_description": s.short_description,
+                "description_kannada": s.description_kannada,
+                "benefits_summary": s.benefits_summary,
+                "benefits_amount": s.benefits_amount,
+                "target_occupations": s.target_occupations or [],
+                "eligible_categories": s.eligible_categories or [],
+                "required_documents": s.required_documents or [],
+            }
+            for s in all_schemes
+        ]
+        db_scheme_ids = {s["scheme_id"] for s in scheme_dicts}
+        indexed_ids = set(retriever.vector_store.scheme_id_to_id.keys())
+
+        if not retriever.vector_store.is_ready() or indexed_ids != db_scheme_ids:
+            logger.info("Building or synchronizing FAISS vector and BM25 indexes...")
             retriever.initialize_indexes(scheme_dicts)
-            logger.info("Retrieval indexes initialized successfully.")
+            logger.info("Retrieval indexes synchronized successfully.")
+        else:
+            retriever.schemes_by_id = {s["scheme_id"]: s for s in scheme_dicts}
+            retriever.bm25_retriever.build_from_schemes(scheme_dicts)
+            logger.info("BM25 index initialized and aligned with FAISS store.")
 
         # 4. Pre-warm embedding model to ensure sub-second response on first query
         try:

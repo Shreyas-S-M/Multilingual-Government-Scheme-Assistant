@@ -1125,6 +1125,20 @@
         "description_kannada": "ವಾರ್ಷಿಕ ಆದಾಯ ರೂ. 2.50 ಲಕ್ಷ ಮೀರಬಾರದು",
         "clarification_question_en": "What is your total annual family income?",
         "clarification_question_kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಒಟ್ಟು ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು?"
+      },
+      {
+        "criterion_id": "vidyasiri-karnataka_social_category",
+        "name": "Category OBC/SC/ST/Minority",
+        "field": "social_category",
+        "operator": "in_list",
+        "expected_value": [
+          "obc",
+          "sc",
+          "st",
+          "minority"
+        ],
+        "is_mandatory": true,
+        "source_citation": "Backward Classes Welfare Department, Govt of Karnataka"
       }
     ],
     "benefits_summary": "Rs. 1,500 per month for 10 months (Total Rs. 15,000 per academic year).",
@@ -1748,6 +1762,27 @@
         "description_kannada": "ಕನಿಷ್ಠ ವಯಸ್ಸು 18 ವರ್ಷ ತುಂಬಿರಬೇಕು",
         "clarification_question_en": "What is the age of the bride?",
         "clarification_question_kn": "ವಧುವಿನ ವಯಸ್ಸು ಎಷ್ಟು?"
+      },
+      {
+        "criterion_id": "arundhati-karnataka_social_category",
+        "name": "Category EWS or General",
+        "field": "social_category",
+        "operator": "in_list",
+        "expected_value": [
+          "ews",
+          "general"
+        ],
+        "is_mandatory": true,
+        "source_citation": "Karnataka State Development Board, Govt of Karnataka"
+      },
+      {
+        "criterion_id": "arundhati-karnataka_annual_income",
+        "name": "Annual Income <= 8 Lakh",
+        "field": "annual_income",
+        "operator": "less_than_or_equal",
+        "expected_value": 800000.0,
+        "is_mandatory": true,
+        "source_citation": "Karnataka State Development Board, Govt of Karnataka"
       }
     ],
     "benefits_summary": "One-time financial grant of Rs. 25,000 via DBT into the bride's bank account.",
@@ -1785,10 +1820,10 @@
     "department": "Department of Financial Services, Government of India",
     "category": "Financial Inclusion",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Financial inclusion and access to basic banking services",
-    "detailed_description": "Financial inclusion and access to basic banking services This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "National financial inclusion mission providing universal access to banking, RuPay debit cards, and insurance cover.",
+    "detailed_description": "National financial inclusion mission providing universal access to banking, RuPay debit cards, and insurance cover. Zero-balance basic savings bank account, RuPay debit card, ₹2 lakh accident insurance cover, and Direct Benefit Transfer (DBT) access.",
     "description_kannada": "",
-    "min_age": null,
+    "min_age": 10,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
@@ -1800,10 +1835,24 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pm-jan-dhan_age",
+        "name": "Age >= 10 years",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "expected_value": 10,
+        "is_mandatory": true,
+        "source_citation": "Department of Financial Services, Government portal"
+      }
+    ],
+    "benefits_summary": "Zero-balance basic savings bank account, RuPay debit card, ₹2 lakh accident insurance cover, and Direct Benefit Transfer (DBT) access.",
+    "benefits_amount": "Zero-balance account + ₹2 lakh accident cover",
+    "required_documents": [
+      "Aadhaar Card",
+      "Passport-size Photograph",
+      "Identity / Address Proof"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -1829,11 +1878,11 @@
     "department": "Department of Financial Services, Government of India",
     "category": "Insurance",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Life insurance scheme offered through participating banks and insurers",
-    "detailed_description": "Life insurance scheme offered through participating banks and insurers This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Government-backed one-year renewable life insurance scheme for bank account holders aged 18–50 years.",
+    "detailed_description": "Government-backed one-year renewable life insurance scheme for bank account holders aged 18–50 years. Annual renewable term life insurance cover of ₹2 lakh on death due to any reason at a nominal premium of ₹436 per year.",
     "description_kannada": "",
-    "min_age": null,
-    "max_age": null,
+    "min_age": 18,
+    "max_age": 50,
     "max_income": null,
     "eligible_genders": [
       "all"
@@ -1844,10 +1893,26 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pmjjby_age",
+        "name": "Age 18-50 years",
+        "field": "age",
+        "operator": "inclusive_range",
+        "expected_value": [
+          18,
+          50
+        ],
+        "is_mandatory": true,
+        "source_citation": "Department of Financial Services, Government portal"
+      }
+    ],
+    "benefits_summary": "Annual renewable term life insurance cover of ₹2 lakh on death due to any reason at a nominal premium of ₹436 per year.",
+    "benefits_amount": "₹2,00,000 life cover (₹436/year premium)",
+    "required_documents": [
+      "Aadhaar Card",
+      "Savings Bank Account with Auto-Debit Consent"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -1873,11 +1938,11 @@
     "department": "Department of Financial Services, Government of India",
     "category": "Insurance",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Accident insurance scheme offered through participating banks",
-    "detailed_description": "Accident insurance scheme offered through participating banks This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Low-cost accidental death and disability insurance scheme for citizens aged 18–70 years with a bank account.",
+    "detailed_description": "Low-cost accidental death and disability insurance scheme for citizens aged 18–70 years with a bank account. Accidental death and full disability insurance cover of ₹2 lakh (₹1 lakh for partial disability) at a premium of ₹20 per year.",
     "description_kannada": "",
-    "min_age": null,
-    "max_age": null,
+    "min_age": 18,
+    "max_age": 70,
     "max_income": null,
     "eligible_genders": [
       "all"
@@ -1888,10 +1953,26 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pmsby_age",
+        "name": "Age 18-70 years",
+        "field": "age",
+        "operator": "inclusive_range",
+        "expected_value": [
+          18,
+          70
+        ],
+        "is_mandatory": true,
+        "source_citation": "Department of Financial Services, Government portal"
+      }
+    ],
+    "benefits_summary": "Accidental death and full disability insurance cover of ₹2 lakh (₹1 lakh for partial disability) at a premium of ₹20 per year.",
+    "benefits_amount": "₹2,00,000 accident cover (₹20/year premium)",
+    "required_documents": [
+      "Aadhaar Card",
+      "Savings Bank Account with Auto-Debit Consent"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -1917,14 +1998,14 @@
     "department": "Ministry of Petroleum and Natural Gas, Government of India",
     "category": "Energy",
     "subcategory": "Needs official criteria verification",
-    "short_description": "LPG connections for eligible households; current eligibility must be checked on the official portal",
-    "detailed_description": "LPG connections for eligible households; current eligibility must be checked on the official portal This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Provides clean cooking fuel (LPG connections) to adult women from BPL and eligible low-income households.",
+    "detailed_description": "Provides clean cooking fuel (LPG connections) to adult women from BPL and eligible low-income households. Deposit-free LPG gas connection with financial support of ₹1,600 per connection, plus first refill and stove assistance for eligible households.",
     "description_kannada": "",
-    "min_age": null,
+    "min_age": 18,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -1932,10 +2013,43 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pm-ujjwala_gender",
+        "name": "Adult Woman Applicant",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Petroleum and Natural Gas, Government portal"
+      },
+      {
+        "criterion_id": "pm-ujjwala_age",
+        "name": "Age >= 18 years",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "expected_value": 18,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Petroleum and Natural Gas, Government portal"
+      },
+      {
+        "criterion_id": "pm-ujjwala_has_bpl_card",
+        "name": "BPL / Eligible Household",
+        "field": "has_bpl_card",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Petroleum and Natural Gas, Government portal"
+      }
+    ],
+    "benefits_summary": "Deposit-free LPG gas connection with financial support of ₹1,600 per connection, plus first refill and stove assistance for eligible households.",
+    "benefits_amount": "Deposit-free LPG connection + ₹1,600 support",
+    "required_documents": [
+      "Aadhaar Card",
+      "BPL / Ration Card",
+      "Bank Account Passbook",
+      "Passport-size Photograph"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -1961,14 +2075,14 @@
     "department": "Ministry of Women and Child Development, Government of India",
     "category": "Health and Women Welfare",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Maternity benefit programme; check current conditions and application windows",
-    "detailed_description": "Maternity benefit programme; check current conditions and application windows This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Conditional cash transfer scheme supporting nutrition and wage-loss compensation for pregnant and lactating women.",
+    "detailed_description": "Conditional cash transfer scheme supporting nutrition and wage-loss compensation for pregnant and lactating women. Direct maternity cash assistance of ₹5,000 in installments for the first live birth (and ₹6,000 for second girl child under PMMVY 2.0).",
     "description_kannada": "",
-    "min_age": null,
+    "min_age": 19,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -1976,10 +2090,33 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pm-matru-vandana_gender",
+        "name": "Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Women and Child Development, Government portal"
+      },
+      {
+        "criterion_id": "pm-matru-vandana_age",
+        "name": "Age >= 19 years",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "expected_value": 19,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Women and Child Development, Government portal"
+      }
+    ],
+    "benefits_summary": "Direct maternity cash assistance of ₹5,000 in installments for the first live birth (and ₹6,000 for second girl child under PMMVY 2.0).",
+    "benefits_amount": "₹5,000 – ₹6,000 maternity cash benefit",
+    "required_documents": [
+      "Aadhaar Card",
+      "MCP (Mother & Child Protection) Card",
+      "Bank / Post Office Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2005,14 +2142,14 @@
     "department": "National Health Mission, Government of India",
     "category": "Health",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Safe motherhood intervention supporting institutional delivery for eligible beneficiaries",
-    "detailed_description": "Safe motherhood intervention supporting institutional delivery for eligible beneficiaries This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Safe motherhood intervention promoting institutional delivery among pregnant women to reduce maternal and neonatal mortality.",
+    "detailed_description": "Safe motherhood intervention promoting institutional delivery among pregnant women to reduce maternal and neonatal mortality. Cash assistance (₹1,400 rural / ₹1,000 urban in LPS states, ₹700 rural / ₹600 urban in HPS states) for institutional childbirth.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -2020,10 +2157,25 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "janani-suraksha_gender",
+        "name": "Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "National Health Mission, Government portal"
+      }
+    ],
+    "benefits_summary": "Cash assistance (₹1,400 rural / ₹1,000 urban in LPS states, ₹700 rural / ₹600 urban in HPS states) for institutional childbirth.",
+    "benefits_amount": "₹600 – ₹1,400 institutional delivery cash aid",
+    "required_documents": [
+      "Aadhaar Card",
+      "JSH / MCP Card",
+      "BPL / SC / ST Certificate (where applicable)",
+      "Bank Account Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2049,10 +2201,10 @@
     "department": "Ministry of Rural Development, Government of India",
     "category": "Employment",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Rural household wage-employment guarantee subject to applicable programme rules",
-    "detailed_description": "Rural household wage-employment guarantee subject to applicable programme rules This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Demand-driven rural wage-employment guarantee providing 100 days of work per household each financial year.",
+    "detailed_description": "Demand-driven rural wage-employment guarantee providing 100 days of work per household each financial year. Legal guarantee of at least 100 days of paid unskilled manual wage employment per financial year for every rural household, paid directly to bank accounts.",
     "description_kannada": "",
-    "min_age": null,
+    "min_age": 18,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
@@ -2064,10 +2216,33 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "mgnrega_residence_type",
+        "name": "Rural Household",
+        "field": "residence_type",
+        "operator": "equals",
+        "expected_value": "rural",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      },
+      {
+        "criterion_id": "mgnrega_age",
+        "name": "Adult >= 18 years",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "expected_value": 18,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      }
+    ],
+    "benefits_summary": "Legal guarantee of at least 100 days of paid unskilled manual wage employment per financial year for every rural household, paid directly to bank accounts.",
+    "benefits_amount": "100 days/year guaranteed rural wage employment",
+    "required_documents": [
+      "Aadhaar Card",
+      "Job Card (issued by Gram Panchayat)",
+      "Bank / Post Office Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2093,8 +2268,8 @@
     "department": "Ministry of Rural Development, Government of India",
     "category": "Livelihoods",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Supports rural poor households through women self-help groups and livelihoods",
-    "detailed_description": "Supports rural poor households through women self-help groups and livelihoods This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Poverty alleviation mission empowering rural households through women Self-Help Groups, skill building, and credit linkages.",
+    "detailed_description": "Poverty alleviation mission empowering rural households through women Self-Help Groups, skill building, and credit linkages. Mobilizes rural poor women into Self-Help Groups (SHGs) with Revolving Fund support (₹10,000–₹15,000), Community Investment Funds, and interest-subsidized bank loans.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2108,10 +2283,25 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "day-nrlm_residence_type",
+        "name": "Rural Household",
+        "field": "residence_type",
+        "operator": "equals",
+        "expected_value": "rural",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      }
+    ],
+    "benefits_summary": "Mobilizes rural poor women into Self-Help Groups (SHGs) with Revolving Fund support (₹10,000–₹15,000), Community Investment Funds, and interest-subsidized bank loans.",
+    "benefits_amount": "SHG Revolving Fund + subsidized livelihood loans",
+    "required_documents": [
+      "Aadhaar Card",
+      "BPL / SECC Household Proof",
+      "SHG Membership Record",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2137,11 +2327,11 @@
     "department": "Ministry of Agriculture and Farmers Welfare, Government of India",
     "category": "Agriculture and Pension",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Pension programme for eligible small and marginal farmers; verify current conditions",
-    "detailed_description": "Pension programme for eligible small and marginal farmers; verify current conditions This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Voluntary and contributory pension scheme providing old-age social security to small and marginal farmers.",
+    "detailed_description": "Voluntary and contributory pension scheme providing old-age social security to small and marginal farmers. Assured monthly pension of ₹3,000 after attaining age 60 for eligible small and marginal farmers, with matching government contribution.",
     "description_kannada": "",
-    "min_age": null,
-    "max_age": null,
+    "min_age": 18,
+    "max_age": 40,
     "max_income": null,
     "eligible_genders": [
       "all"
@@ -2150,12 +2340,38 @@
       "all"
     ],
     "target_occupations": [
-      "all"
+      "farmer"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pm-kisan-maandhan_occupation",
+        "name": "Small/Marginal Farmer",
+        "field": "occupation",
+        "operator": "equals",
+        "expected_value": "farmer",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Agriculture and Farmers Welfare, Government portal"
+      },
+      {
+        "criterion_id": "pm-kisan-maandhan_age",
+        "name": "Entry Age 18-40 years",
+        "field": "age",
+        "operator": "inclusive_range",
+        "expected_value": [
+          18,
+          40
+        ],
+        "is_mandatory": true,
+        "source_citation": "Ministry of Agriculture and Farmers Welfare, Government portal"
+      }
+    ],
+    "benefits_summary": "Assured monthly pension of ₹3,000 after attaining age 60 for eligible small and marginal farmers, with matching government contribution.",
+    "benefits_amount": "₹3,000/month pension after age 60",
+    "required_documents": [
+      "Aadhaar Card",
+      "Savings Bank Account",
+      "Landholding Records (PM-KISAN / RTC)"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2181,8 +2397,8 @@
     "department": "Department of Fisheries, Government of India",
     "category": "Agriculture and Fisheries",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Support for fisheries and aquaculture development through eligible activities",
-    "detailed_description": "Support for fisheries and aquaculture development through eligible activities This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Flagship fisheries development scheme supporting fishers, fish farmers, and aquaculture entrepreneurs.",
+    "detailed_description": "Flagship fisheries development scheme supporting fishers, fish farmers, and aquaculture entrepreneurs. Financial subsidy (40% general, 60% SC/ST/Women) for fisheries infrastructure, aquaculture ponds, boats, cold storage, and livelihood support.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2197,9 +2413,14 @@
       "all"
     ],
     "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "benefits_summary": "Financial subsidy (40% general, 60% SC/ST/Women) for fisheries infrastructure, aquaculture ponds, boats, cold storage, and livelihood support.",
+    "benefits_amount": "40%–60% capital subsidy for fisheries & aquaculture",
+    "required_documents": [
+      "Aadhaar Card",
+      "Fisher ID / Cooperative Membership",
+      "Bank Account Passbook",
+      "Land / Lease Document"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2225,11 +2446,11 @@
     "department": "Ministry of Skill Development and Entrepreneurship, Government of India",
     "category": "Skill Development",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Skill training and certification through approved training programmes",
-    "detailed_description": "Skill training and certification through approved training programmes This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Flagship skill development program enabling Indian youth to acquire industry-relevant vocational training and certification.",
+    "detailed_description": "Flagship skill development program enabling Indian youth to acquire industry-relevant vocational training and certification. Free short-term industry-aligned skill training, Recognition of Prior Learning (RPL), assessment, and government-recognized certification with placement support.",
     "description_kannada": "",
-    "min_age": null,
-    "max_age": null,
+    "min_age": 15,
+    "max_age": 45,
     "max_income": null,
     "eligible_genders": [
       "all"
@@ -2240,10 +2461,27 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pm-kaushal-vikas_age",
+        "name": "Age 15-45 years",
+        "field": "age",
+        "operator": "inclusive_range",
+        "expected_value": [
+          15,
+          45
+        ],
+        "is_mandatory": true,
+        "source_citation": "Ministry of Skill Development and Entrepreneurship, Government portal"
+      }
+    ],
+    "benefits_summary": "Free short-term industry-aligned skill training, Recognition of Prior Learning (RPL), assessment, and government-recognized certification with placement support.",
+    "benefits_amount": "Free skill training + certification + placement aid",
+    "required_documents": [
+      "Aadhaar Card",
+      "Educational Qualification Certificate",
+      "Bank Account Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2269,8 +2507,8 @@
     "department": "Department of School Education and Literacy, Government of India",
     "category": "Education and Nutrition",
     "subcategory": "Needs official criteria verification",
-    "short_description": "School meal programme for eligible children in government and government-aided schools",
-    "detailed_description": "School meal programme for eligible children in government and government-aided schools This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Centrally sponsored school nutrition programme providing hot cooked meals to students in government and aided schools.",
+    "detailed_description": "Centrally sponsored school nutrition programme providing hot cooked meals to students in government and aided schools. Free hot cooked nutritious mid-day meals on every school day for children studying in Classes 1 to 8 in government and government-aided schools.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2285,9 +2523,12 @@
       "all"
     ],
     "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "benefits_summary": "Free hot cooked nutritious mid-day meals on every school day for children studying in Classes 1 to 8 in government and government-aided schools.",
+    "benefits_amount": "Free daily nutritious school mid-day meal",
+    "required_documents": [
+      "School Enrollment Record",
+      "Aadhaar Card (student)"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2313,8 +2554,8 @@
     "department": "Department of School Education and Literacy, Government of India",
     "category": "Education",
     "subcategory": "Needs official criteria verification",
-    "short_description": "School strengthening initiative implemented through selected schools",
-    "detailed_description": "School strengthening initiative implemented through selected schools This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "School strengthening initiative transforming existing government schools into exemplar NEP 2020 institutions.",
+    "detailed_description": "School strengthening initiative transforming existing government schools into exemplar NEP 2020 institutions. Upgrades selected government schools into model green schools with smart classrooms, modern labs, vocational training, and holistic pedagogy.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2329,9 +2570,11 @@
       "all"
     ],
     "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "benefits_summary": "Upgrades selected government schools into model green schools with smart classrooms, modern labs, vocational training, and holistic pedagogy.",
+    "benefits_amount": "Upgraded model school infrastructure & smart learning",
+    "required_documents": [
+      "School Enrollment Record (for students at selected PM SHRI schools)"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2357,12 +2600,12 @@
     "department": "Department of Higher Education, Government of India",
     "category": "Education",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Scholarship support for eligible higher-education students; verify current notification",
-    "detailed_description": "Scholarship support for eligible higher-education students; verify current notification This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Merit-cum-means central scholarship supporting top-performing students from low-income families in higher education.",
+    "detailed_description": "Merit-cum-means central scholarship supporting top-performing students from low-income families in higher education. Annual scholarship of ₹12,000 for graduation (first 3 years) and ₹20,000 per annum for post-graduation and professional courses via NSP.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
-    "max_income": null,
+    "max_income": 450000.0,
     "eligible_genders": [
       "all"
     ],
@@ -2370,12 +2613,37 @@
       "all"
     ],
     "target_occupations": [
-      "all"
+      "student"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "central-sector-scholarship_is_student",
+        "name": "Enrolled College/University Student",
+        "field": "is_student",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Department of Higher Education, Government portal"
+      },
+      {
+        "criterion_id": "central-sector-scholarship_annual_income",
+        "name": "Annual Family Income <= 4.5 Lakh",
+        "field": "annual_income",
+        "operator": "less_than_or_equal",
+        "expected_value": 450000.0,
+        "is_mandatory": true,
+        "source_citation": "Department of Higher Education, Government portal"
+      }
+    ],
+    "benefits_summary": "Annual scholarship of ₹12,000 for graduation (first 3 years) and ₹20,000 per annum for post-graduation and professional courses via NSP.",
+    "benefits_amount": "₹12,000 – ₹20,000/year college scholarship",
+    "required_documents": [
+      "Aadhaar Card",
+      "12th Marks Card",
+      "Family Income Certificate",
+      "College Bonafide Certificate",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2401,8 +2669,8 @@
     "department": "Ministry of Social Justice and Empowerment, Government of India",
     "category": "Education",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Post-matric education assistance for eligible OBC students under applicable guidelines",
-    "detailed_description": "Post-matric education assistance for eligible OBC students under applicable guidelines This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Post-matric scholarship supporting OBC students in Class 11 through higher and technical education.",
+    "detailed_description": "Post-matric scholarship supporting OBC students in Class 11 through higher and technical education. Tuition fee reimbursement and monthly academic/hostel maintenance allowance for eligible OBC students pursuing post-matriculation courses.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2411,15 +2679,40 @@
       "all"
     ],
     "eligible_categories": [
-      "all"
+      "obc"
     ],
     "target_occupations": [
-      "all"
+      "student"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "post-matric-obc_is_student",
+        "name": "Enrolled Student",
+        "field": "is_student",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Social Justice and Empowerment, Government portal"
+      },
+      {
+        "criterion_id": "post-matric-obc_social_category",
+        "name": "OBC Category",
+        "field": "social_category",
+        "operator": "equals",
+        "expected_value": "obc",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Social Justice and Empowerment, Government portal"
+      }
+    ],
+    "benefits_summary": "Tuition fee reimbursement and monthly academic/hostel maintenance allowance for eligible OBC students pursuing post-matriculation courses.",
+    "benefits_amount": "Tuition fee reimbursement + maintenance allowance",
+    "required_documents": [
+      "Aadhaar Card",
+      "OBC Caste Certificate",
+      "Income Certificate",
+      "Previous Marks Card",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2445,8 +2738,8 @@
     "department": "Ministry of Tribal Affairs, Government of India",
     "category": "Education",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Post-matric education assistance for eligible Scheduled Tribe students",
-    "detailed_description": "Post-matric education assistance for eligible Scheduled Tribe students This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Centrally sponsored scholarship enabling Scheduled Tribe students to complete post-matric and higher studies.",
+    "detailed_description": "Centrally sponsored scholarship enabling Scheduled Tribe students to complete post-matric and higher studies. Full compulsory non-refundable fee reimbursement plus monthly maintenance allowance (₹230–₹1,200/month) for Scheduled Tribe students in higher education.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2455,15 +2748,40 @@
       "all"
     ],
     "eligible_categories": [
-      "all"
+      "st"
     ],
     "target_occupations": [
-      "all"
+      "student"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "post-matric-st_is_student",
+        "name": "Enrolled Student",
+        "field": "is_student",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Tribal Affairs, Government portal"
+      },
+      {
+        "criterion_id": "post-matric-st_social_category",
+        "name": "ST Category",
+        "field": "social_category",
+        "operator": "equals",
+        "expected_value": "st",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Tribal Affairs, Government portal"
+      }
+    ],
+    "benefits_summary": "Full compulsory non-refundable fee reimbursement plus monthly maintenance allowance (₹230–₹1,200/month) for Scheduled Tribe students in higher education.",
+    "benefits_amount": "Compulsory fee waiver + monthly stipend",
+    "required_documents": [
+      "Aadhaar Card",
+      "ST Caste Certificate",
+      "Income Certificate",
+      "Institution Bonafide",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2489,8 +2807,8 @@
     "department": "Ministry of Social Justice and Empowerment, Government of India",
     "category": "Education",
     "subcategory": "Needs official criteria verification",
-    "short_description": "School education support under the applicable Scheduled Caste scholarship guidelines",
-    "detailed_description": "School education support under the applicable Scheduled Caste scholarship guidelines This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Pre-matric scholarship supporting Scheduled Caste students at the secondary school stage to prevent dropouts.",
+    "detailed_description": "Pre-matric scholarship supporting Scheduled Caste students at the secondary school stage to prevent dropouts. Annual academic allowance (₹3,500 day scholars / ₹7,000 hostellers) and book/ad-hoc grants for Scheduled Caste students in Classes 9 and 10.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2499,15 +2817,40 @@
       "all"
     ],
     "eligible_categories": [
-      "all"
+      "sc"
     ],
     "target_occupations": [
-      "all"
+      "student"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pre-matric-sc_is_student",
+        "name": "Enrolled School Student",
+        "field": "is_student",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Social Justice and Empowerment, Government portal"
+      },
+      {
+        "criterion_id": "pre-matric-sc_social_category",
+        "name": "SC Category",
+        "field": "social_category",
+        "operator": "equals",
+        "expected_value": "sc",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Social Justice and Empowerment, Government portal"
+      }
+    ],
+    "benefits_summary": "Annual academic allowance (₹3,500 day scholars / ₹7,000 hostellers) and book/ad-hoc grants for Scheduled Caste students in Classes 9 and 10.",
+    "benefits_amount": "₹3,500 – ₹7,000/year school scholarship",
+    "required_documents": [
+      "Aadhaar Card",
+      "SC Caste Certificate",
+      "Income Certificate",
+      "School Enrollment Certificate",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2533,12 +2876,12 @@
     "department": "Department of School Education and Literacy, Government of India",
     "category": "Education",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Scholarship for eligible students to reduce dropouts at secondary stage",
-    "detailed_description": "Scholarship for eligible students to reduce dropouts at secondary stage This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Central scholarship awarded through state selection tests to support bright students from low-income households.",
+    "detailed_description": "Central scholarship awarded through state selection tests to support bright students from low-income households. Scholarship of ₹12,000 per year (₹1,000/month) from Class 9 to Class 12 for meritorious students from economically weaker families.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
-    "max_income": null,
+    "max_income": 350000.0,
     "eligible_genders": [
       "all"
     ],
@@ -2546,12 +2889,37 @@
       "all"
     ],
     "target_occupations": [
-      "all"
+      "student"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "national-means-cum-merit_is_student",
+        "name": "Enrolled School Student",
+        "field": "is_student",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Department of School Education and Literacy, Government portal"
+      },
+      {
+        "criterion_id": "national-means-cum-merit_annual_income",
+        "name": "Annual Family Income <= 3.5 Lakh",
+        "field": "annual_income",
+        "operator": "less_than_or_equal",
+        "expected_value": 350000.0,
+        "is_mandatory": true,
+        "source_citation": "Department of School Education and Literacy, Government portal"
+      }
+    ],
+    "benefits_summary": "Scholarship of ₹12,000 per year (₹1,000/month) from Class 9 to Class 12 for meritorious students from economically weaker families.",
+    "benefits_amount": "₹12,000/year (Classes 9 to 12)",
+    "required_documents": [
+      "Aadhaar Card",
+      "Class 8 Marks Card",
+      "Income Certificate",
+      "School Bonafide",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2577,8 +2945,8 @@
     "department": "Ministry of Social Justice and Empowerment, Government of India",
     "category": "Social Welfare",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Development support for eligible Scheduled Caste communities and villages",
-    "detailed_description": "Development support for eligible Scheduled Caste communities and villages This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Integrated development scheme uplifting Scheduled Caste majority villages and SC beneficiaries.",
+    "detailed_description": "Integrated development scheme uplifting Scheduled Caste majority villages and SC beneficiaries. Village infrastructure saturation grants plus skill development, income-generation subsidies, and hostel support for Scheduled Caste communities.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2587,15 +2955,29 @@
       "all"
     ],
     "eligible_categories": [
-      "all"
+      "sc"
     ],
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pm-adarsh-gram_social_category",
+        "name": "Scheduled Caste Category",
+        "field": "social_category",
+        "operator": "equals",
+        "expected_value": "sc",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Social Justice and Empowerment, Government portal"
+      }
+    ],
+    "benefits_summary": "Village infrastructure saturation grants plus skill development, income-generation subsidies, and hostel support for Scheduled Caste communities.",
+    "benefits_amount": "SC village development & livelihood grants",
+    "required_documents": [
+      "Aadhaar Card",
+      "SC Caste Certificate",
+      "Income / Residence Proof"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2621,8 +3003,8 @@
     "department": "Ministry of Rural Development, Government of India",
     "category": "Social Welfare",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Financial assistance to eligible households following the death of the primary breadwinner, subject to state rules",
-    "detailed_description": "Financial assistance to eligible households following the death of the primary breadwinner, subject to state rules This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Central social assistance providing immediate lump-sum financial relief to BPL families losing their primary breadwinner.",
+    "detailed_description": "Central social assistance providing immediate lump-sum financial relief to BPL families losing their primary breadwinner. One-time lump-sum financial assistance of ₹20,000 to a bereaved BPL household upon the death of the primary breadwinner aged 18–59.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2637,9 +3019,14 @@
       "all"
     ],
     "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "benefits_summary": "One-time lump-sum financial assistance of ₹20,000 to a bereaved BPL household upon the death of the primary breadwinner aged 18–59.",
+    "benefits_amount": "₹20,000 one-time family relief grant",
+    "required_documents": [
+      "Aadhaar Card",
+      "Death Certificate of Breadwinner",
+      "BPL Ration Card",
+      "Bank Account Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2665,10 +3052,10 @@
     "department": "Ministry of Rural Development, Government of India",
     "category": "Pension",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Pension assistance for eligible older persons under NSAP and state implementation rules",
-    "detailed_description": "Pension assistance for eligible older persons under NSAP and state implementation rules This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Non-contributory monthly pension for BPL citizens aged 60 years and above under NSAP.",
+    "detailed_description": "Non-contributory monthly pension for BPL citizens aged 60 years and above under NSAP. Monthly old-age pension (central share ₹200 for ages 60–79, ₹500 for age 80+, plus state top-up) for BPL senior citizens.",
     "description_kannada": "",
-    "min_age": null,
+    "min_age": 60,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
@@ -2678,12 +3065,36 @@
       "all"
     ],
     "target_occupations": [
-      "all"
+      "senior_citizen"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "indira-gandhi-national-old-age-pension_age",
+        "name": "Age >= 60 years",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "expected_value": 60,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      },
+      {
+        "criterion_id": "indira-gandhi-national-old-age-pension_has_bpl_card",
+        "name": "BPL Household",
+        "field": "has_bpl_card",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      }
+    ],
+    "benefits_summary": "Monthly old-age pension (central share ₹200 for ages 60–79, ₹500 for age 80+, plus state top-up) for BPL senior citizens.",
+    "benefits_amount": "₹200 – ₹500+/month old-age pension (plus state top-up)",
+    "required_documents": [
+      "Aadhaar Card",
+      "Age Proof",
+      "BPL Ration Card",
+      "Bank / Post Office Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2709,14 +3120,14 @@
     "department": "Ministry of Rural Development, Government of India",
     "category": "Pension",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Pension assistance for eligible widows under applicable NSAP and state rules",
-    "detailed_description": "Pension assistance for eligible widows under applicable NSAP and state rules This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Monthly social-security pension for BPL widows aged 40–79 years under the National Social Assistance Programme.",
+    "detailed_description": "Monthly social-security pension for BPL widows aged 40–79 years under the National Social Assistance Programme. Monthly pension (central share ₹300 for ages 40–79, ₹500 for age 80+, plus state top-up) for BPL widows.",
     "description_kannada": "",
-    "min_age": null,
-    "max_age": null,
+    "min_age": 40,
+    "max_age": 79,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -2724,10 +3135,47 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "indira-gandhi-national-widow-pension_gender",
+        "name": "Female Applicant",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      },
+      {
+        "criterion_id": "indira-gandhi-national-widow-pension_age",
+        "name": "Age 40-79 years",
+        "field": "age",
+        "operator": "inclusive_range",
+        "expected_value": [
+          40,
+          79
+        ],
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      },
+      {
+        "criterion_id": "indira-gandhi-national-widow-pension_has_bpl_card",
+        "name": "BPL Household",
+        "field": "has_bpl_card",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      }
+    ],
+    "benefits_summary": "Monthly pension (central share ₹300 for ages 40–79, ₹500 for age 80+, plus state top-up) for BPL widows.",
+    "benefits_amount": "₹300 – ₹500+/month widow pension (plus state top-up)",
+    "required_documents": [
+      "Aadhaar Card",
+      "Husband Death Certificate",
+      "BPL Ration Card",
+      "Age Proof",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2753,11 +3201,11 @@
     "department": "Ministry of Rural Development, Government of India",
     "category": "Pension and Disability",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Pension assistance for eligible persons with disabilities under applicable rules",
-    "detailed_description": "Pension assistance for eligible persons with disabilities under applicable rules This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Monthly financial assistance for BPL citizens with 80%+ or multiple disabilities under NSAP.",
+    "detailed_description": "Monthly financial assistance for BPL citizens with 80%+ or multiple disabilities under NSAP. Monthly disability pension (central share ₹300, ₹500 for age 80+, plus state top-up) for BPL persons with severe or multiple disabilities.",
     "description_kannada": "",
-    "min_age": null,
-    "max_age": null,
+    "min_age": 18,
+    "max_age": 79,
     "max_income": null,
     "eligible_genders": [
       "all"
@@ -2768,10 +3216,46 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "indira-gandhi-national-disability-pension_is_disabled",
+        "name": "Benchmark Disability",
+        "field": "is_disabled",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      },
+      {
+        "criterion_id": "indira-gandhi-national-disability-pension_age",
+        "name": "Age 18-79 years",
+        "field": "age",
+        "operator": "inclusive_range",
+        "expected_value": [
+          18,
+          79
+        ],
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      },
+      {
+        "criterion_id": "indira-gandhi-national-disability-pension_has_bpl_card",
+        "name": "BPL Household",
+        "field": "has_bpl_card",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Ministry of Rural Development, Government portal"
+      }
+    ],
+    "benefits_summary": "Monthly disability pension (central share ₹300, ₹500 for age 80+, plus state top-up) for BPL persons with severe or multiple disabilities.",
+    "benefits_amount": "₹300 – ₹500+/month disability pension (plus state top-up)",
+    "required_documents": [
+      "Aadhaar Card",
+      "UDID / Disability Certificate",
+      "BPL Ration Card",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2797,8 +3281,8 @@
     "department": "Department of Food and Public Distribution, Government of India",
     "category": "Food Security",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Foodgrain support implemented through the public distribution system; check current entitlements locally",
-    "detailed_description": "Foodgrain support implemented through the public distribution system; check current entitlements locally This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Food security programme supplying free foodgrains to NFSA Priority Household and Antyodaya ration card beneficiaries.",
+    "detailed_description": "Food security programme supplying free foodgrains to NFSA Priority Household and Antyodaya ration card beneficiaries. Free monthly foodgrains (5 kg per person for Priority Households; 35 kg per family for Antyodaya Anna Yojana) through fair price shops.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2813,9 +3297,12 @@
       "all"
     ],
     "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "benefits_summary": "Free monthly foodgrains (5 kg per person for Priority Households; 35 kg per family for Antyodaya Anna Yojana) through fair price shops.",
+    "benefits_amount": "Free 5 kg/person (or 35 kg/AAY family) monthly grain",
+    "required_documents": [
+      "NFSA Ration Card (BPL / AAY)",
+      "Aadhaar Card (eKYC linked)"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2841,8 +3328,8 @@
     "department": "Ministry of Tribal Affairs, Government of India",
     "category": "Tribal Welfare",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Basic services and development interventions for eligible Particularly Vulnerable Tribal Groups",
-    "detailed_description": "Basic services and development interventions for eligible Particularly Vulnerable Tribal Groups This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Dedicated mission for socio-economic upliftment of Particularly Vulnerable Tribal Groups (PVTGs).",
+    "detailed_description": "Dedicated mission for socio-economic upliftment of Particularly Vulnerable Tribal Groups (PVTGs). Targeted saturation of pucca housing, clean drinking water, electricity, healthcare, roads, and livelihood support for PVTG tribal habitations.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2851,15 +3338,29 @@
       "all"
     ],
     "eligible_categories": [
-      "all"
+      "st"
     ],
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "pm-janman_social_category",
+        "name": "Scheduled Tribe / PVTG",
+        "field": "social_category",
+        "operator": "equals",
+        "expected_value": "st",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Tribal Affairs, Government portal"
+      }
+    ],
+    "benefits_summary": "Targeted saturation of pucca housing, clean drinking water, electricity, healthcare, roads, and livelihood support for PVTG tribal habitations.",
+    "benefits_amount": "Housing, water, road & livelihood saturation for PVTGs",
+    "required_documents": [
+      "Aadhaar Card",
+      "ST / PVTG Community Certificate",
+      "Residence Proof"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2885,14 +3386,14 @@
     "department": "Ministry of Women and Child Development, Government of India",
     "category": "Women and Child Welfare",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Initiative supporting the survival, protection and education of the girl child; not a universal cash benefit",
-    "detailed_description": "Initiative supporting the survival, protection and education of the girl child; not a universal cash benefit This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "National initiative improving child sex ratio, survival, protection, and educational participation of girls.",
+    "detailed_description": "National initiative improving child sex ratio, survival, protection, and educational participation of girls. Supports girl-child education, nutrition, awareness campaigns, and institutional access to education and safety initiatives across districts.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -2900,10 +3401,22 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "beti-bachao-beti-padhao_gender",
+        "name": "Girl Child / Women Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Ministry of Women and Child Development, Government portal"
+      }
+    ],
+    "benefits_summary": "Supports girl-child education, nutrition, awareness campaigns, and institutional access to education and safety initiatives across districts.",
+    "benefits_amount": "Girl-child education & empowerment support",
+    "required_documents": [
+      "Birth Certificate / Aadhaar (for school/district programs)"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2929,14 +3442,14 @@
     "department": "Department of Posts, Government of India",
     "category": "Savings",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Small savings account for a girl child under notified account rules",
-    "detailed_description": "Small savings account for a girl child under notified account rules This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Small savings scheme dedicated to securing the higher education and future financial needs of a girl child.",
+    "detailed_description": "Small savings scheme dedicated to securing the higher education and future financial needs of a girl child. Government-backed girl-child savings account offering high tax-free interest (currently 8.2% p.a.) and EEE tax exemption for education/marriage.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -2944,10 +3457,24 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "sukanya-samriddhi-account_gender",
+        "name": "Girl Child Account",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Department of Posts, Government portal"
+      }
+    ],
+    "benefits_summary": "Government-backed girl-child savings account offering high tax-free interest (currently 8.2% p.a.) and EEE tax exemption for education/marriage.",
+    "benefits_amount": "High-interest tax-free girl-child savings account",
+    "required_documents": [
+      "Girl Child Birth Certificate",
+      "Parent/Guardian Aadhaar & PAN",
+      "Address Proof"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -2973,8 +3500,8 @@
     "department": "Ministry of Food Processing Industries, Government of India",
     "category": "Entrepreneurship",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Support for eligible micro food-processing enterprises subject to programme guidelines",
-    "detailed_description": "Support for eligible micro food-processing enterprises subject to programme guidelines This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Supports individual micro food-processing entrepreneurs and FPOs with credit-linked subsidies and formalization.",
+    "detailed_description": "Supports individual micro food-processing entrepreneurs and FPOs with credit-linked subsidies and formalization. Credit-linked capital subsidy of 35% (up to ₹10 lakh per unit) plus branding, marketing, and technical training for micro food processing units.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -2989,9 +3516,15 @@
       "all"
     ],
     "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "benefits_summary": "Credit-linked capital subsidy of 35% (up to ₹10 lakh per unit) plus branding, marketing, and technical training for micro food processing units.",
+    "benefits_amount": "35% capital subsidy up to ₹10 lakh",
+    "required_documents": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Udyam Registration",
+      "Project Report",
+      "Bank Account Details"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3017,8 +3550,8 @@
     "department": "Ministry of Food Processing Industries, Government of India",
     "category": "Entrepreneurship",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Support to eligible self-help groups engaged in food processing under PMFME guidelines",
-    "detailed_description": "Support to eligible self-help groups engaged in food processing under PMFME guidelines This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Empowers women Self-Help Groups in food processing with working capital, training, and shared equipment grants.",
+    "detailed_description": "Empowers women Self-Help Groups in food processing with working capital, training, and shared equipment grants. Seed capital assistance of ₹40,000 per SHG member for working capital and small tools, plus 35% grant for common food-processing infrastructure.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -3033,9 +3566,13 @@
       "all"
     ],
     "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "benefits_summary": "Seed capital assistance of ₹40,000 per SHG member for working capital and small tools, plus 35% grant for common food-processing infrastructure.",
+    "benefits_amount": "₹40,000/member seed capital + 35% infrastructure grant",
+    "required_documents": [
+      "Aadhaar Card",
+      "SHG Registration / NRLM ID",
+      "SHG Bank Account Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3061,10 +3598,10 @@
     "department": "Government of Karnataka, Government of Karnataka",
     "category": "Pension",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Karnataka social-security pension programme for eligible older residents; verify current criteria with the state portal",
-    "detailed_description": "Karnataka social-security pension programme for eligible older residents; verify current criteria with the state portal This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Karnataka state social-security pension supporting low-income senior citizens aged 65 years and above.",
+    "detailed_description": "Karnataka state social-security pension supporting low-income senior citizens aged 65 years and above. Monthly social-security pension of ₹1,200 transferred directly to eligible senior citizens aged 65+ in Karnataka.",
     "description_kannada": "",
-    "min_age": null,
+    "min_age": 65,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
@@ -3074,12 +3611,37 @@
       "all"
     ],
     "target_occupations": [
-      "all"
+      "senior_citizen"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "karnataka-sandhya-suraksha_state",
+        "name": "Resident of Karnataka",
+        "field": "state",
+        "operator": "state_match",
+        "expected_value": "Karnataka",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      },
+      {
+        "criterion_id": "karnataka-sandhya-suraksha_age",
+        "name": "Age >= 65 years",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "expected_value": 65,
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      }
+    ],
+    "benefits_summary": "Monthly social-security pension of ₹1,200 transferred directly to eligible senior citizens aged 65+ in Karnataka.",
+    "benefits_amount": "₹1,200/month senior citizen pension",
+    "required_documents": [
+      "Aadhaar Card",
+      "Age Proof (65+)",
+      "Karnataka Domicile / Ration Card",
+      "Income Certificate",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3105,14 +3667,14 @@
     "department": "Government of Karnataka, Government of Karnataka",
     "category": "Women and Child Welfare",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Girl-child welfare programme; current eligibility and benefit conditions require official verification",
-    "detailed_description": "Girl-child welfare programme; current eligibility and benefit conditions require official verification This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Karnataka welfare scheme encouraging the birth, health, and school education of girl children in BPL households.",
+    "detailed_description": "Karnataka welfare scheme encouraging the birth, health, and school education of girl children in BPL households. Financial bond and maturity benefit (over ₹1 lakh at age 18) plus annual scholarship support for girl children in BPL families in Karnataka.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -3120,10 +3682,43 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "karnataka-bhagyalakshmi_state",
+        "name": "Resident of Karnataka",
+        "field": "state",
+        "operator": "state_match",
+        "expected_value": "Karnataka",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      },
+      {
+        "criterion_id": "karnataka-bhagyalakshmi_gender",
+        "name": "Girl Child / Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      },
+      {
+        "criterion_id": "karnataka-bhagyalakshmi_has_bpl_card",
+        "name": "BPL Family",
+        "field": "has_bpl_card",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      }
+    ],
+    "benefits_summary": "Financial bond and maturity benefit (over ₹1 lakh at age 18) plus annual scholarship support for girl children in BPL families in Karnataka.",
+    "benefits_amount": "Fixed maturity bond (~₹1 lakh+ at age 18) + scholarship",
+    "required_documents": [
+      "Girl Child Birth Certificate",
+      "BPL Ration Card",
+      "Parents Aadhaar Card",
+      "Bank Account Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3149,8 +3744,8 @@
     "department": "Government of Karnataka, Government of Karnataka",
     "category": "Agriculture",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Agricultural water-conservation and farm-water support programme; verify current district implementation",
-    "detailed_description": "Agricultural water-conservation and farm-water support programme; verify current district implementation This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Rainwater harvesting and farm-pond support scheme boosting crop resilience for dryland farmers in Karnataka.",
+    "detailed_description": "Rainwater harvesting and farm-pond support scheme boosting crop resilience for dryland farmers in Karnataka. Subsidy support (up to 80%–90%) for farm ponds, polythene lining, diesel/solar pump sets, and micro-irrigation for dryland farmers in Karnataka.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -3162,12 +3757,36 @@
       "all"
     ],
     "target_occupations": [
-      "all"
+      "farmer"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "karnataka-krishi-bhagya_state",
+        "name": "Resident of Karnataka",
+        "field": "state",
+        "operator": "state_match",
+        "expected_value": "Karnataka",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      },
+      {
+        "criterion_id": "karnataka-krishi-bhagya_occupation",
+        "name": "Occupation Farmer",
+        "field": "occupation",
+        "operator": "equals",
+        "expected_value": "farmer",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      }
+    ],
+    "benefits_summary": "Subsidy support (up to 80%–90%) for farm ponds, polythene lining, diesel/solar pump sets, and micro-irrigation for dryland farmers in Karnataka.",
+    "benefits_amount": "80%–90% subsidy for farm ponds & micro-irrigation",
+    "required_documents": [
+      "Aadhaar Card",
+      "RTC / Land Record (Pahani)",
+      "FRUITS Farmer ID",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3193,8 +3812,8 @@
     "department": "Government of Karnataka, Government of Karnataka",
     "category": "Agriculture and Dairy",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Dairy-sector support programmes administered through Karnataka institutions; check current programme details",
-    "detailed_description": "Dairy-sector support programmes administered through Karnataka institutions; check current programme details This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Karnataka dairy farmer incentive programme providing direct per-litre support through milk producers cooperatives.",
+    "detailed_description": "Karnataka dairy farmer incentive programme providing direct per-litre support through milk producers cooperatives. Direct cash incentive of ₹5 per litre of milk poured by dairy farmers to cooperative milk societies in Karnataka.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -3206,12 +3825,35 @@
       "all"
     ],
     "target_occupations": [
-      "all"
+      "farmer"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "karnataka-ksheera-dhare_state",
+        "name": "Resident of Karnataka",
+        "field": "state",
+        "operator": "state_match",
+        "expected_value": "Karnataka",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      },
+      {
+        "criterion_id": "karnataka-ksheera-dhare_occupation",
+        "name": "Dairy Farmer",
+        "field": "occupation",
+        "operator": "equals",
+        "expected_value": "farmer",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      }
+    ],
+    "benefits_summary": "Direct cash incentive of ₹5 per litre of milk poured by dairy farmers to cooperative milk societies in Karnataka.",
+    "benefits_amount": "₹5/litre milk production incentive",
+    "required_documents": [
+      "Aadhaar Card",
+      "Milk Cooperative Society Membership",
+      "Bank Account Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3237,14 +3879,14 @@
     "department": "Government of Karnataka, Government of Karnataka",
     "category": "Social Welfare",
     "subcategory": "Needs official criteria verification",
-    "short_description": "Targeted rehabilitation and welfare support; eligibility must be confirmed with the relevant state department",
-    "detailed_description": "Targeted rehabilitation and welfare support; eligibility must be confirmed with the relevant state department This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Targeted Karnataka welfare and rehabilitation programme providing dignity, pension, and livelihood support.",
+    "detailed_description": "Targeted Karnataka welfare and rehabilitation programme providing dignity, pension, and livelihood support. Monthly rehabilitation pension (₹2,000/month), housing assistance, and skill/self-employment support for identified former Devadasis in Karnataka.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
     "max_income": null,
     "eligible_genders": [
-      "all"
+      "female"
     ],
     "eligible_categories": [
       "all"
@@ -3252,10 +3894,33 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "karnataka-devadasi-rehabilitation_state",
+        "name": "Resident of Karnataka",
+        "field": "state",
+        "operator": "state_match",
+        "expected_value": "Karnataka",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      },
+      {
+        "criterion_id": "karnataka-devadasi-rehabilitation_gender",
+        "name": "Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      }
+    ],
+    "benefits_summary": "Monthly rehabilitation pension (₹2,000/month), housing assistance, and skill/self-employment support for identified former Devadasis in Karnataka.",
+    "benefits_amount": "₹2,000/month pension + housing & livelihood aid",
+    "required_documents": [
+      "Aadhaar Card",
+      "KSCW / Department Survey ID",
+      "Bank Account Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3281,8 +3946,8 @@
     "department": "Government of Karnataka, Government of Karnataka",
     "category": "Disability and Pension",
     "subcategory": "Needs official criteria verification",
-    "short_description": "State social-security support for eligible persons with disabilities; verify the current scheme and criteria",
-    "detailed_description": "State social-security support for eligible persons with disabilities; verify the current scheme and criteria This catalogue entry is for discovery only. Verify the current notification, eligibility, benefits and application window at the linked official portal before relying on it.",
+    "short_description": "Karnataka state social-security pension providing monthly financial assistance to persons with benchmark disabilities.",
+    "detailed_description": "Karnataka state social-security pension providing monthly financial assistance to persons with benchmark disabilities. Monthly disability pension (₹800 for 40%–74% disability; ₹1,400–₹2,000 for 75%+ severe disability) for Karnataka residents with disabilities.",
     "description_kannada": "",
     "min_age": null,
     "max_age": null,
@@ -3296,10 +3961,34 @@
     "target_occupations": [
       "all"
     ],
-    "rules": [],
-    "benefits_summary": "See the official portal for current benefits and conditions; not independently verified in this project build.",
-    "benefits_amount": "Not specified — verify official source",
-    "required_documents": [],
+    "rules": [
+      {
+        "criterion_id": "karnataka-disabled-pension_state",
+        "name": "Resident of Karnataka",
+        "field": "state",
+        "operator": "state_match",
+        "expected_value": "Karnataka",
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      },
+      {
+        "criterion_id": "karnataka-disabled-pension_is_disabled",
+        "name": "Person with Disability",
+        "field": "is_disabled",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "Government of Karnataka, Government portal"
+      }
+    ],
+    "benefits_summary": "Monthly disability pension (₹800 for 40%–74% disability; ₹1,400–₹2,000 for 75%+ severe disability) for Karnataka residents with disabilities.",
+    "benefits_amount": "₹800 – ₹2,000/month disability pension",
+    "required_documents": [
+      "Aadhaar Card",
+      "UDID / Disability Certificate (40%+)",
+      "Karnataka Residence Proof",
+      "Bank Passbook"
+    ],
     "application_process": [
       "Open the official portal and verify current eligibility, documents, application status and process."
     ],
@@ -3622,6 +4311,21 @@
         "description_kannada": "ಅಭ್ಯರ್ಥಿಯು ಮಹಿಳೆಯಾಗಿರಬೇಕು",
         "clarification_question_en": "Is the applicant female?",
         "clarification_question_kn": "ಅರ್ಜಿದಾರರು ಮಹಿಳೆಯೇ?"
+      },
+      {
+        "criterion_id": "ysr-cheyutha-andhra-pradesh_social_category",
+        "name": "SC/ST/BC/Minority Category",
+        "field": "social_category",
+        "operator": "in_list",
+        "expected_value": [
+          "sc",
+          "st",
+          "obc",
+          "bc",
+          "minority"
+        ],
+        "is_mandatory": true,
+        "source_citation": "Navasakam Portal, Department of Social Welfare, Govt of AP"
       }
     ],
     "benefits_summary": "Direct cash transfer of Rs. 18,750 per year for four years (Total Rs. 75,000) for livelihood enterprise creation.",
@@ -4421,6 +5125,15 @@
         "description_kannada": "ಆಂಧ್ರಪ್ರದೇಶ ರಾಜ್ಯದ ನಿವಾಸಿಯಾಗಿರಬೇಕು",
         "clarification_question_en": "Are you a resident of Andhra Pradesh?",
         "clarification_question_kn": "ನೀವು ಆಂಧ್ರಪ್ರದೇಶದ ನಿವಾಸಿಯೇ?"
+      },
+      {
+        "criterion_id": "sunna-vaddi-andhra-pradesh_gender",
+        "name": "SHG Woman Member",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "SERP / MEPMA, Govt of Andhra Pradesh"
       }
     ],
     "benefits_summary": "Complete interest reimbursement on SHG bank loans up to Rs. 3 Lakh.",
@@ -4502,6 +5215,15 @@
         "description_kannada": "ವಧುವಿಗೆ ಕನಿಷ್ಠ 18 ವರ್ಷ ವಯಸ್ಸಾಗಿರಬೇಕು",
         "clarification_question_en": "What is the age of the bride?",
         "clarification_question_kn": "ವಧುವಿನ ವಯಸ್ಸು ಎಷ್ಟು?"
+      },
+      {
+        "criterion_id": "kalyanamasthu-andhra-pradesh_gender",
+        "name": "Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Social Welfare Department, Govt of Andhra Pradesh"
       }
     ],
     "benefits_summary": "One-time financial grant ranging from Rs. 40,000 to Rs. 1,50,000 transferred directly to the bride's bank account.",
@@ -5128,6 +5850,18 @@
         "description_kannada": "ತಮಿಳುನಾಡು ರಾಜ್ಯದ ನಿವಾಸಿಯಾಗಿರಬೇಕು",
         "clarification_question_en": "Are you a resident of Tamil Nadu?",
         "clarification_question_kn": "ನೀವು ತಮಿಳುನಾಡಿನ ನಿವಾಸಿಯೇ?"
+      },
+      {
+        "criterion_id": "naan-mudhalvan-tamil-nadu_occupation",
+        "name": "Student or Unemployed Youth",
+        "field": "occupation",
+        "operator": "in_list",
+        "expected_value": [
+          "student",
+          "unemployed"
+        ],
+        "is_mandatory": true,
+        "source_citation": "Tamil Nadu Skill Development Corporation (TNSDC)"
       }
     ],
     "benefits_summary": "100% free technical and domain certifications with direct job interview placement drives.",
@@ -5333,6 +6067,15 @@
         "description_kannada": "ಕನಿಷ್ಠ ವಯಸ್ಸು 18 ವರ್ಷ ತುಂಬಿರಬೇಕು",
         "clarification_question_en": "What is the age of the bride?",
         "clarification_question_kn": "ವಧುವಿನ ವಯಸ್ಸು ಎಷ್ಟು?"
+      },
+      {
+        "criterion_id": "moovalur-marriage-assistance-tamil-nadu_gender",
+        "name": "Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Social Welfare Department, Govt of Tamil Nadu"
       }
     ],
     "benefits_summary": "Cash assistance of Rs. 25,000 to Rs. 50,000 plus 8 grams 22K gold coin.",
@@ -5477,6 +6220,15 @@
         "description_kannada": "ಪ್ರಯಾಣಿಕರು ಮಹಿಳೆ ಅಥವಾ ತೃತೀಯಲಿಂಗಿಯಾಗಿರಬೇಕು",
         "clarification_question_en": "Is the passenger a woman or transgender person?",
         "clarification_question_kn": "ಪ್ರಯಾಣಿಕರು ಮಹಿಳೆಯೇ?"
+      },
+      {
+        "criterion_id": "free-bus-travel-women-tamil-nadu_state",
+        "name": "Resident of Tamil Nadu",
+        "field": "state",
+        "operator": "state_match",
+        "expected_value": "Tamil Nadu",
+        "is_mandatory": true,
+        "source_citation": "Transport Department, Govt of Tamil Nadu"
       }
     ],
     "benefits_summary": "Zero-ticket fare across all ordinary State Transport Corporation town buses.",
@@ -5834,6 +6586,15 @@
         "description_kannada": "ತಮಿಳುನಾಡು ರಾಜ್ಯದ ನಿವಾಸಿಯಾಗಿರಬೇಕು",
         "clarification_question_en": "Are you a resident of Tamil Nadu?",
         "clarification_question_kn": "ನೀವು ತಮಿಳುನಾಡಿನ ನಿವಾಸಿಯೇ?"
+      },
+      {
+        "criterion_id": "illam-thedi-kalvi-tamil-nadu_is_student",
+        "name": "Enrolled School Student",
+        "field": "is_student",
+        "operator": "boolean_is",
+        "expected_value": true,
+        "is_mandatory": true,
+        "source_citation": "School Education Department, Govt of Tamil Nadu"
       }
     ],
     "benefits_summary": "100% free daily supplementary evening coaching, activity-based learning kits, and reading books.",
@@ -5987,6 +6748,15 @@
         "description_kannada": "ವಯಸ್ಸು 20 ರಿಂದ 30 ವರ್ಷಗಳ ನಡುವೆ ಇರಬೇಕು",
         "clarification_question_en": "What is the bride's age at remarriage?",
         "clarification_question_kn": "ವಧುವಿನ ವಯಸ್ಸು ಎಷ್ಟು?"
+      },
+      {
+        "criterion_id": "widow-remarriage-assistance-tamil-nadu_gender",
+        "name": "Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Social Welfare Department, Govt of Tamil Nadu"
       }
     ],
     "benefits_summary": "Financial assistance of Rs. 25,000 to Rs. 50,000 plus an 8g 22K gold coin.",
@@ -6065,6 +6835,15 @@
         "description_kannada": "ಕನಿಷ್ಠ ವಯಸ್ಸು 18 ವರ್ಷ ತುಂಬಿರಬೇಕು",
         "clarification_question_en": "What is the age of the daughter?",
         "clarification_question_kn": "ಮದುವೆಯಾಗುವ ಹೆಣ್ಣು ಮಗುವಿನ ವಯಸ್ಸು ಎಷ್ಟು?"
+      },
+      {
+        "criterion_id": "poor-widow-daughter-marriage-tamil-nadu_gender",
+        "name": "Female Beneficiary",
+        "field": "gender",
+        "operator": "equals",
+        "expected_value": "female",
+        "is_mandatory": true,
+        "source_citation": "Social Welfare Department, Govt of Tamil Nadu"
       }
     ],
     "benefits_summary": "Financial assistance of Rs. 25,000 to Rs. 50,000 plus 8 grams 22K gold coin.",
@@ -6598,6 +7377,15 @@
         "description_kannada": "ಕನಿಷ್ಠ ವಯಸ್ಸು 60 ವರ್ಷ ತುಂಬಿರಬೇಕು",
         "clarification_question_en": "What is your current age?",
         "clarification_question_kn": "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ವಯಸ್ಸು ಎಷ್ಟು?"
+      },
+      {
+        "criterion_id": "agricultural-workers-pension-kerala_occupation",
+        "name": "Agricultural Worker / Farmer",
+        "field": "occupation",
+        "operator": "equals",
+        "expected_value": "farmer",
+        "is_mandatory": true,
+        "source_citation": "Labour & Skills Department, Govt of Kerala"
       }
     ],
     "benefits_summary": "Monthly pension of Rs. 1,600 directly transferred to bank account.",
@@ -6974,6 +7762,18 @@
         "description_kannada": "ಕೇರಳ ರಾಜ್ಯದ ನಿವಾಸಿಯಾಗಿರಬೇಕು",
         "clarification_question_en": "Are you a resident of Kerala?",
         "clarification_question_kn": "ನೀವು ಕೇರಳದ ನಿವಾಸಿಯೇ?"
+      },
+      {
+        "criterion_id": "kkem-kerala_occupation",
+        "name": "Unemployed or Student",
+        "field": "occupation",
+        "operator": "in_list",
+        "expected_value": [
+          "unemployed",
+          "student"
+        ],
+        "is_mandatory": true,
+        "source_citation": "K-DISC, Govt of Kerala"
       }
     ],
     "benefits_summary": "100% free professional upskilling certifications, career mentorship, and direct knowledge-economy job placement.",
@@ -7055,6 +7855,18 @@
         "description_kannada": "ಅಭ್ಯರ್ಥಿಯು ಎಸ್ಸಿ ಅಥವಾ ಎಸ್ಟಿ ವರ್ಗಕ್ಕೆ ಸೇರಿದವರಾಗಿರಬೇಕು",
         "clarification_question_en": "Do you belong to the SC or ST category?",
         "clarification_question_kn": "ನೀವು ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC) ಅಥವಾ ಪಂಗಡಕ್ಕೆ (ST) ಸೇರಿದವರೇ?"
+      },
+      {
+        "criterion_id": "samagra-civil-services-kerala_occupation",
+        "name": "Student or Unemployed Aspirant",
+        "field": "occupation",
+        "operator": "in_list",
+        "expected_value": [
+          "student",
+          "unemployed"
+        ],
+        "is_mandatory": true,
+        "source_citation": "SC/ST Development Department, Govt of Kerala"
       }
     ],
     "benefits_summary": "100% course fee sponsorship at empanelled civil service academies plus Rs. 4,500 monthly living stipend.",

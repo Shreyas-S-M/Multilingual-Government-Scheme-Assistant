@@ -38,6 +38,8 @@ class VectorStore:
             scheme.get("name", ""),
             scheme.get("name_kannada", "") or "",
             " ".join(scheme.get("aliases", [])),
+            scheme.get("level", "") or "",
+            scheme.get("state") or "Central India",
             scheme.get("category", ""),
             scheme.get("subcategory", "") or "",
             scheme.get("department", ""),

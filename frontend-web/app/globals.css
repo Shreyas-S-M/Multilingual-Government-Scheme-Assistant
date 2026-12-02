@@ -160,7 +160,7 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(20px, 4.5vw, 72px);
+  padding: 0 clamp(20px, 3vw, 40px);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -216,7 +216,7 @@ select:focus-visible {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: clamp(8px, 1vw, 14px);
 }
 
 .connection {
@@ -332,25 +332,33 @@ select:focus-visible {
   width: 100%;
   min-height: calc(100vh - 70px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 28vw);
-  align-items: start;
-  padding: 0 clamp(24px, 4.5vw, 76px);
-  gap: clamp(24px, 3vw, 48px);
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 26vw, 440px);
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
   transition: grid-template-columns 0.25s ease;
 }
 
-@media (min-width: 1051px) {
+@media (min-width: 761px) {
   .workspace.ledger-closed {
     grid-template-columns: minmax(0, 1fr);
-    justify-content: center;
   }
 
   .workspace.ledger-closed .conversation-column {
-    max-width: 860px;
-    margin: 0 auto;
     width: 100%;
+    max-width: none;
     background: var(--surface);
-    border-right: 1px solid var(--border);
+    border-right: 0;
+  }
+
+  .workspace.ledger-closed .conversation-heading,
+  .workspace.ledger-closed .welcome-panel,
+  .workspace.ledger-closed .message-list,
+  .workspace.ledger-closed .composer-wrap,
+  .workspace.ledger-closed .page-footer {
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .workspace.ledger-closed .profile-column {
@@ -363,9 +371,8 @@ select:focus-visible {
   min-height: calc(100vh - 70px);
   display: flex;
   flex-direction: column;
-  padding-top: 36px;
+  padding: 36px clamp(28px, 4vw, 56px) 0;
   background: var(--surface);
-  border-right: 1px solid var(--border);
 }
 
 .conversation-heading {
@@ -437,14 +444,13 @@ select:focus-visible {
    ========================================================================== */
 
 .welcome-panel {
-  margin-top: 28px;
+  margin: 28px 0;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-xl);
   background: var(--card);
   padding: 28px 28px 22px;
   box-shadow: var(--shadow-card);
   width: 100%;
-  max-width: 1040px;
 }
 
 .welcome-top {
@@ -667,7 +673,6 @@ select:focus-visible {
   flex-direction: column;
   gap: 20px;
   width: 100%;
-  max-width: 1100px;
 }
 
 .chat-scroll-anchor {
@@ -679,7 +684,7 @@ select:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  max-width: 1120px;
+  width: 100%;
 }
 
 .message-content {
@@ -1090,11 +1095,16 @@ select:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 2px 20px;
+  margin-top: auto;
+  padding: 16px 2px 22px;
   border-top: 1px solid var(--hairline);
   font-size: 10px;
   line-height: 1.6;
   color: var(--muted-soft);
+}
+
+.composer-wrap + .page-footer {
+  margin-top: 0;
 }
 
 .page-footer span:last-child {
@@ -1112,9 +1122,9 @@ select:focus-visible {
   min-width: 0;
   height: calc(100vh - 70px);
   overflow-y: auto;
-  border-left: 1px solid var(--hairline);
+  border-left: 1px solid var(--border);
   background: var(--sidebar);
-  padding: 28px 0 20px 24px;
+  padding: 28px clamp(18px, 2vw, 28px) 24px;
   scrollbar-width: thin;
   scrollbar-color: var(--hairline) transparent;
 }
@@ -2172,27 +2182,26 @@ select:focus-visible {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding-left: clamp(24px, 4vw, 76px);
-    padding-right: clamp(24px, 4vw, 76px);
-    grid-template-columns: minmax(0, 1fr) minmax(340px, 26vw);
-    gap: clamp(24px, 2.5vw, 48px);
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 26vw, 440px);
+    gap: 0;
   }
 
   .conversation-column {
     width: 100%;
     max-width: none;
     background: var(--surface);
-    border-right: 1px solid var(--border);
+    padding: 36px clamp(28px, 4vw, 56px) 0;
   }
 
   .welcome-panel {
-    width: min(100%, 1000px);
-    max-width: 1000px;
+    width: 100%;
+    max-width: none;
   }
 
   .message-list {
     width: 100%;
-    max-width: 1100px;
+    max-width: none;
   }
 
   .composer-wrap {
@@ -2207,25 +2216,49 @@ select:focus-visible {
   .profile-column {
     width: 100%;
     min-width: 0;
-    padding-left: clamp(18px, 1.5vw, 30px);
+    padding: 28px clamp(18px, 2vw, 28px) 24px;
   }
 }
 
 @media (min-width: 1400px) {
   .workspace {
-    grid-template-columns: minmax(0, 1fr) minmax(370px, 24vw);
+    grid-template-columns: minmax(0, 1fr) clamp(370px, 24vw, 440px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .font-size-switch span {
+    display: none;
+  }
+
+  .connection {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .connection>span {
+    width: 8px;
+    height: 8px;
+  }
+
+  .all-policies-link {
+    padding: 7px 10px;
   }
 }
 
 @media (max-width: 1050px) {
   .workspace {
     grid-template-columns: minmax(0, 1fr) 315px;
-    gap: 24px;
-    padding: 0 24px;
+    gap: 0;
+    padding: 0;
+  }
+
+  .conversation-column {
+    padding: 28px 24px 0;
   }
 
   .profile-column {
-    padding-left: 18px;
+    padding: 24px 18px 20px;
   }
 
   .hero-seal {
@@ -2237,7 +2270,7 @@ select:focus-visible {
   }
 
   .topbar {
-    padding: 0 24px;
+    padding: 0 20px;
   }
 
   .policy-grid {
@@ -2309,16 +2342,15 @@ select:focus-visible {
 
   .workspace {
     display: block;
-    padding: 0 16px;
+    padding: 0;
     min-height: calc(100vh - 64px);
   }
 
   .conversation-column {
     min-height: calc(100vh - 64px);
-    padding-top: 24px;
-    padding-bottom: 70px;
+    padding: 24px 16px 70px;
     background: var(--surface);
-    border-right: 1px solid var(--border);
+    border-right: 0;
   }
 
   .conversation-heading {
